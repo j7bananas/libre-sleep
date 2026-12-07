@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>LibreSleep — GUI Android privada</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d9deea;
+      --primary: #3155c6;
+      --primary-soft: #e8edff;
+      --accent: #18a999;
+      --danger: #b42318;
+      --shadow: 0 10px 30px rgba(23, 32, 51, .08);
+      --radius: 18px;
+      --nav-h: 74px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101420;
+      --surface: #171d2d;
+      --surface-2: #20283b;
+      --text: #edf1ff;
+      --muted: #a8b0c3;
+      --line: #30394f;
+      --primary: #a9bcff;
+      --primary-soft: #26365f;
+      --accent: #6ee7d6;
+      --danger: #ff8f87;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+      min-height: 100dvh;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: none;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    a, [role="button"], .tappable { touch-action: manipulation; }
+
+    input, textarea, select { font-size: 16px; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .app-shell { max-width: 430px; margin: 0 auto; min-height: 100dvh; }
+
+    .appbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      border-bottom: 1px solid var(--line);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) 14px calc(18px + env(safe-area-inset-left, 0px));
+      backdrop-filter: blur(10px);
+    }
+
+    .appbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    main { padding: 18px calc(18px + env(safe-area-inset-right, 0px)) 18px calc(18px + env(safe-area-inset-left, 0px)); }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 22%, transparent), transparent 38%),
+        var(--surface);
+    }
+
+    h1 { font-size: clamp(1.7rem, 5vw, 2.25rem); line-height: 1.12; letter-spacing: -.04em; }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    h3 { font-size: 1rem; margin-bottom: 6px; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: .88rem; }
+    .tiny { font-size: .78rem; }
+
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .stack { display: grid; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wrap { flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 650;
+      font-size: .85rem;
+    }
+
+    .pill.selected { background: var(--primary); color: #fff; }
+    html[data-theme="dark"] .pill.selected { color: #101420; }
+
+    .score {
+      width: 94px;
+      height: 94px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 2rem;
+      font-weight: 900;
+      border: 1px solid var(--line);
+    }
+
+    .metric {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .metric strong { display: block; font-size: 1.15rem; }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    html[data-theme="dark"] .btn { color: #101420; }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--line);
+    }
+
+    .btn.danger { background: var(--danger); color: #fff; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 650;
+      font-size: .88rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .chip.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .list { display: grid; gap: 10px; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      flex: 0 0 auto;
+    }
+
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-weight: 750; font-size: .92rem; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      min-height: 46px;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+
+    .switch {
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .switch::after {
+      content: "";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform .18s ease;
+    }
+
+    .switch.on { background: var(--primary); border-color: var(--primary); }
+    .switch.on::after { transform: translateX(22px); background: #fff; }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .bar > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 74px;
+      margin-top: 12px;
+    }
+
+    .stage-track span { border-radius: 8px 8px 4px 4px; background: var(--primary); opacity: .85; }
+    .stage-track .awake { background: var(--danger); height: 28px; }
+    .stage-track .light { background: #7aa7ff; height: 46px; }
+    .stage-track .deep { background: #3155c6; height: 66px; }
+    .stage-track .rem { background: var(--accent); height: 54px; }
+
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: min(430px, 100%);
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      padding: 8px calc(6px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px));
+      z-index: 10;
+    }
+
+    .nav-item {
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 750;
+      min-height: 54px;
+    }
+
+    .nav-item .icon { font-size: 1.25rem; }
+    .nav-item.active { color: var(--primary); background: var(--primary-soft); }
+
+    .section-title { margin: 18px 0 10px; }
+
+    .footer-note { color: var(--muted); font-size: .8rem; padding: 8px 2px 18px; }
+
+    .sound-card { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; }
+
+    button:active, .btn:active, .chip:active, .nav-item:active, .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+      .btn:hover { filter: brightness(1.04); }
+      .btn.secondary:hover, .btn.ghost:hover { border-color: var(--primary); }
+      .chip:hover { border-color: var(--primary); }
+      .nav-item:hover { color: var(--text); background: var(--surface-2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      button:active, .btn:active, .chip:active, .nav-item:active, .icon-btn:active { transform: none; }
+    }
+
+    @media (min-width: 700px) {
+      body { padding-bottom: 28px; }
+      .app-shell { max-width: 980px; }
+      main { padding: 24px; }
+      .bottom-nav { position: sticky; transform: none; left: auto; width: auto; margin: 0 18px; border: 1px solid var(--line); border-radius: 18px; }
+      .screen.active { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+      .screen.active > .full { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="app-shell">
+    <header class="appbar">
+      <div class="appbar-row">
+        <div class="brand" aria-label="LibreSleep">
+          <span class="logo" aria-hidden="true">🌙</span>
+          <span>LibreSleep</span>
+        </div>
+        <div class="row" style="gap:8px">
+          <span class="badge">FOSS</span>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema oscuro/claro" aria-pressed="false" title="Tema">🌓</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- INICIO -->
+      <section class="screen active" id="screen-home" data-screen="home" aria-labelledby="home-title">
+        <div class="card hero-card full">
+          <div class="row wrap" style="margin-bottom:14px">
+            <span class="badge">Sin internet · sin cuenta · sin anuncios</span>
+            <span class="pill">No médico</span>
+          </div>
+          <h1 id="home-title">Buenas noches</h1>
+          <p class="muted" style="margin:8px 0 16px">Programa una alarma inteligente, usa sonidos para dormir y revisa tus estadísticas locales.</p>
+
+          <div class="row" style="margin-bottom:14px">
+            <div>
+              <div class="small muted">Próxima alarma</div>
+              <div style="font-size:2rem;font-weight:900;letter-spacing:-.04em">07:30</div>
+              <div class="small muted">Smart window 30 min · vibración + sonido</div>
+            </div>
+            <div class="score" aria-label="Sleep score de ejemplo 82">82</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" type="button" data-go="sleep">🌙 Dormir ahora</button>
+            <button class="btn secondary" type="button" data-go="alarms">⏰ Nueva alarma</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Anoche · estimación local</h2>
+          <div class="grid-2">
+            <div class="metric"><span class="small muted">Duración</span><strong>7h 12m</strong></div>
+            <div class="metric"><span class="small muted">Eficiencia</span><strong>91%</strong></div>
+            <div class="metric"><span class="small muted">Sueño ligero</span><strong>52%</strong></div>
+            <div class="metric"><span class="small muted">Profundo est.</span><strong>19%</strong></div>
+            <div class="metric"><span class="small muted">REM est.</span><strong>22%</strong></div>
+            <div class="metric"><span class="small muted">Confianza</span><strong>Media</strong></div>
+          </div>
+          <div class="stage-track" role="img" aria-label="Ejemplo de fases estimadas durante la noche">
+            <span class="awake"></span><span class="light"></span><span class="deep"></span><span class="deep"></span>
+            <span class="light"></span><span class="rem"></span><span class="light"></span><span class="deep"></span>
+            <span class="rem"></span><span class="light"></span><span class="rem"></span><span class="awake"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sonidos para dormir</h2>
+          <p class="muted small" style="margin-bottom:12px">Sintetizados en el dispositivo. Sin descargas ni red.</p>
+          <div class="btn-row">
+            <button class="btn secondary" type="button" data-go="sounds">🌧️ Lluvia</button>
+            <button class="btn secondary" type="button" data-go="sounds">🌊 Ruido marrón</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Privacidad</h2>
+          <div class="notice">
+            Todo se guarda localmente. No hay permiso INTERNET, backend, registro, telemetría, ni servicios propietarios.
+            Las fases son estimadas y no son diagnóstico médico.
+          </div>
+        </div>
+      </section>
+
+      <!-- DORMIR -->
+      <section class="screen" id="screen-sleep" data-screen="sleep" aria-labelledby="sleep-title">
+        <div class="card full">
+          <div class="row">
+            <div>
+              <h1 id="sleep-title">Modo sueño</h1>
+              <p class="muted small">Coloca el teléfono sobre la cama, sin funda metálica.</p>
+            </div>
+            <span class="badge">Local</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Estado en vivo · ejemplo</h2>
+          <div class="grid-2">
+            <div class="metric"><span class="small muted">Fase estimada</span><strong>Sueño ligero</strong></div>
+            <div class="metric"><span class="small muted">Movimiento</span><strong>Bajo</strong></div>
+            <div class="metric"><span class="small muted">Alarma inteligente</span><strong>07:30</strong></div>
+            <div class="metric"><span class="small muted">Confianza</span><strong>Media</strong></div>
+          </div>
+          <div style="margin:16px 0">
+            <div class="row small muted"><span>Sleep sound</span><span>Ruido marrón · fade-out</span></div>
+            <div class="bar" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del sleep sound" style="margin-top:8px"><span style="width:38%"></span></div>
+          </div>
+          <button class="btn danger" type="button">⏹️ Terminar sueño</button>
+        </div>
+
+        <div class="card">
+          <h2>Ajustes rápidos</h2>
+          <div class="switch-row"><span>Seguimiento por acelerómetro</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Seguimiento por acelerómetro"></button></div>
+          <div class="switch-row"><span>Audio opcional on-device</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Audio opcional on-device"></button></div>
+          <div class="switch-row"><span>No guardar audio</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="No guardar audio"></button></div>
+          <div class="switch-row"><span>No enviar datos</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="No enviar datos"></button></div>
+        </div>
+
+        <div class="card full">
+          <h2>Nota y factores</h2>
+          <div class="field">
+            <label for="sleepNote">Nota de esta noche</label>
+            <textarea id="sleepNote" placeholder="Ej. cafeína temprana, estrés, dolor, dormiste siesta..."></textarea>
+          </div>
+          <div class="chip-row" aria-label="Factores">
+            <button class="chip" type="button" aria-pressed="false">☕ Cafeína</button>
+            <button class="chip" type="button" aria-pressed="false">🍷 Alcohol</button>
+            <button class="chip" type="button" aria-pressed="false">🏃 Ejercicio</button>
+            <button class="chip" type="button" aria-pressed="false">😰 Estrés</button>
+            <button class="chip" type="button" aria-pressed="false">📱 Pantalla</button>
+            <button class="chip" type="button" aria-pressed="false">🤕 Dolor</button>
+            <button class="chip" type="button" aria-pressed="false">💊 Medicación</button>
+            <button class="chip" type="button" aria-pressed="false">☀️ Luz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALARMAS -->
+      <section class="screen" id="screen-alarms" data-screen="alarms" aria-labelledby="alarms-title">
+        <div class="card full">
+          <div class="row">
+            <div>
+              <h1 id="alarms-title">Alarmas</h1>
+              <p class="muted small">Alarma inteligente local con fallback garantizado.</p>
+            </div>
+            <button class="btn" style="width:auto" type="button">＋ Nueva</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="list">
+            <div class="list-item">
+              <div class="row" style="gap:12px;min-width:0">
+                <span class="icon-circle" aria-hidden="true">⏰</span>
+                <div><h3>07:30</h3><p class="small muted">Lun–Vie · Smart 30 · L · NFC</p></div>
+              </div>
+              <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Activar alarma 07:30"></button>
+            </div>
+            <div class="list-item">
+              <div class="row" style="gap:12px;min-width:0">
+                <span class="icon-circle" aria-hidden="true">🌅</span>
+                <div><h3>09:00</h3><p class="small muted">Sáb–Dom · Gradual · Ruido marrón</p></div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Activar alarma 09:00"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Editar alarma</h2>
+          <div class="grid-2">
+            <div class="field"><label for="alarmTime">Hora</label><input id="alarmTime" type="time" value="07:30"></div>
+            <div class="field"><label for="alarmLabel">Etiqueta</label><input id="alarmLabel" value="Trabajo"></div>
+          </div>
+
+          <div class="field">
+            <label>Días</label>
+            <div class="chip-row">
+              <button class="chip selected" type="button" aria-pressed="true">L</button><button class="chip selected" type="button" aria-pressed="true">M</button>
+              <button class="chip selected" type="button" aria-pressed="true">X</button><button class="chip selected" type="button" aria-pressed="true">J</button>
+              <button class="chip selected" type="button" aria-pressed="true">V</button><button class="chip" type="button" aria-pressed="false">S</button>
+              <button class="chip" type="button" aria-pressed="false">D</button>
+            </div>
+          </div>
+
+          <div class="field"><label for="smartWindow">Ventana smart alarm</label>
+            <select id="smartWindow"><option>0 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select>
+          </div>
+
+          <div class="switch-row"><span>Despertar en sueño ligero</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Despertar en sueño ligero"></button></div>
+          <div class="switch-row"><span>Volumen gradual</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Volumen gradual"></button></div>
+          <div class="switch-row"><span>Sunrise en pantalla</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Sunrise en pantalla"></button></div>
+          <div class="switch-row"><span>Vibración</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Vibración"></button></div>
+          <div class="switch-row"><span>Fallback a la hora exacta</span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Fallback a la hora exacta"></button></div>
+
+          <div class="field"><label for="snooze">Snooze</label><select id="snooze"><option>5 min</option><option selected>9 min</option><option>10 min</option><option>Desactivado</option></select></div>
+          <div class="field"><label for="challenge">Desafío para apagar</label>
+            <select id="challenge"><option selected>Ninguno</option><option>Math</option><option>Typing</option><option>Shake</option><option>Squat</option><option>NFC tag</option><option>QR</option></select>
+          </div>
+
+          <button class="btn" type="button">Guardar alarma</button>
+        </div>
+      </section>
+
+      <!-- SONIDOS -->
+      <section class="screen" id="screen-sounds" data-screen="sounds" aria-labelledby="sounds-title">
+        <div class="card full">
+          <h1 id="sounds-title">Sonidos para dormir</h1>
+          <p class="muted small" style="margin-top:6px">Sintetizados localmente, sin internet, sin audio con copyright.</p>
+        </div>
+
+        <div class="card">
+          <div class="list">
+            <div class="list-item sound-card"><span class="icon-circle" aria-hidden="true">🌧️</span><div><h3>Lluvia</h3><p class="small muted">Sintetizada</p></div><button class="btn ghost" style="width:auto" type="button">▶</button></div>
+            <div class="list-item sound-card"><span class="icon-circle" aria-hidden="true">🌊</span><div><h3>Ruido marrón</h3><p class="small muted">Profundo</p></div><button class="btn ghost" style="width:auto" type="button">▶</button></div>
+            <div class="list-item sound-card"><span class="icon-circle" aria-hidden="true">⚪</span><div><h3>Ruido rosa</h3><p class="small muted">Equilibrado</p></div><button class="btn ghost" style="width:auto" type="button">▶</button></div>
+            <div class="list-item sound-card"><span class="icon-circle" aria-hidden="true">🌬️</span><div><h3>Ventilador</h3><p class="small muted">Hum suave</p></div><button class="btn ghost" style="width:auto" type="button">▶</button></div>
+            <div class="list-item sound-card"><span class="icon-circle" aria-hidden="true">🏖️</span><div><h3>Océano</h3><p class="small muted">LFO + oleaje</p></div><button class="btn ghost" style="width:auto" type="button">▶</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Temporizador</h2>
+          <div class="field"><label for="soundTimer">Detener después de</label><select id="soundTimer"><option>15 min</option><option selected>30 min</option><option>60 min</option><option>Sin límite</option></select></div>
+          <div class="field"><label for="fadeOut">Fade-out</label><select id="fadeOut"><option>10 s</option><option selected>30 s</option><option>60 s</option></select></div>
+          <div class="field"><label for="soundVolume">Volumen</label><input id="soundVolume" type="range" min="0" max="100" value="35"></div>
+          <div class="btn-row"><button class="btn" type="button">Iniciar</button><button class="btn secondary" type="button">Detener</button></div>
+        </div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section class="screen" id="screen-history" data-screen="history" aria-labelledby="history-title">
+        <div class="card full">
+          <h1 id="history-title">Historial</h1>
+          <p class="muted small" style="margin-top:6px">Datos locales · exportables · sin cuenta</p>
+        </div>
+
+        <div class="card">
+          <div class="list">
+            <button class="list-item" type="button" style="width:100%;text-align:left">
+              <div><h3>Anoche · 7h 12m</h3><p class="small muted">Score 82 · Eficiencia 91% · Confianza media</p></div><span>›</span>
+            </button>
+            <button class="list-item" type="button" style="width:100%;text-align:left">
+              <div><h3>Hace 2 noches · 6h 41m</h3><p class="small muted">Score 76 · 2 awakenings · Nota: estrés</p></div><span>›</span>
+            </button>
+            <button class="list-item" type="button" style="width:100%;text-align:left">
+              <div><h3>Hace 3 noches · 8h 02m</h3><p class="small muted">Score 88 · Profundo est. 21% · REM est. 24%</p></div><span>›</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Diario</h2>
+          <div class="chip-row" style="margin-bottom:12px">
+            <button class="chip selected" type="button" aria-pressed="true">Notas</button><button class="chip" type="button" aria-pressed="false">Dreams</button>
+            <button class="chip" type="button" aria-pressed="false">Factores</button><button class="chip" type="button" aria-pressed="false">Tags</button>
+          </div>
+          <div class="notice">No se inventan métricas. Con pocos datos aparece “datos insuficientes”. No es consejo médico.</div>
+          <button class="btn secondary full" type="button" data-go="insights" style="margin-top:12px">Ver insights</button>
+        </div>
+
+        <div class="card full">
+          <h2>Datos</h2>
+          <div class="btn-row"><button class="btn secondary" type="button">Exportar JSON</button><button class="btn secondary" type="button">Exportar CSV</button></div>
+          <div class="btn-row" style="margin-top:10px"><button class="btn secondary" type="button">Importar</button><button class="btn danger" type="button">Borrar todo</button></div>
+        </div>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section class="screen" id="screen-insights" data-screen="insights" aria-labelledby="insights-title">
+        <div class="card full">
+          <h1 id="insights-title">Insights</h1>
+          <p class="muted small" style="margin-top:6px">Análisis local · correlación no causal · no médico</p>
+        </div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div class="metric"><span class="small muted">Sleep need</span><strong>8h 00m</strong></div>
+            <div class="metric"><span class="small muted">Sleep debt</span><strong>1h 20m</strong></div>
+            <div class="metric"><span class="small muted">Regularidad</span><strong>86</strong></div>
+            <div class="metric"><span class="small muted">Social jetlag</span><strong>48 min</strong></div>
+            <div class="metric"><span class="small muted">Midsleep</span><strong>03:42</strong></div>
+            <div class="metric"><span class="small muted">Cronotipo est.</span><strong>Intermedio</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recomendación local</h2>
+          <p class="muted small" style="margin-bottom:12px">Para despertar a 07:30 con tu sleep need y latencia estimada, prueba acostarte alrededor de <strong>23:15</strong>. No es garantía.</p>
+          <div class="notice">En tus datos, noches con pantalla tarde tienen menor sleep efficiency. Correlación no causal; n de ejemplo. No diagnostica.</div>
+        </div>
+
+        <div class="card full">
+          <h2>Score transparente</h2>
+          <p class="small muted">Duración 25% · Eficiencia 20% · Latencia 15% · WASO 15% · Fragmentación 10% · Regularidad 10% · Subjetiva 5%. Versión 1. Fórmula pública.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" type="button" data-go="home" data-screen="home"><span class="icon" aria-hidden="true">🏠</span><span>Inicio</span></button>
+      <button class="nav-item" type="button" data-go="sleep" data-screen="sleep"><span class="icon" aria-hidden="true">🌙</span><span>Dormir</span></button>
+      <button class="nav-item" type="button" data-go="alarms" data-screen="alarms"><span class="icon" aria-hidden="true">⏰</span><span>Alarmas</span></button>
+      <button class="nav-item" type="button" data-go="sounds" data-screen="sounds"><span class="icon" aria-hidden="true">🎵</span><span>Sonidos</span></button>
+      <button class="nav-item" type="button" data-go="history" data-screen="history"><span class="icon" aria-hidden="true">📊</span><span>Historial</span></button>
+    </nav>
+
+    <p class="footer-note" style="text-align:center;padding:0 18px 18px">
+      LibreSleep · GPL-3.0-or-later · F-Droid-ready · sin INTERNET · sin anuncios · sin registro · no es dispositivo médico.
+      Insights no causales. Estimaciones no clínicas.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      const navItems = Array.from(document.querySelectorAll('.nav-item'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const themeMediaLight = document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: light)"]');
+      const themeMediaDark = document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]');
+
+      function showScreen(name) {
+        screens.forEach((screen) => screen.classList.toggle('active', screen.dataset.screen === name));
+        navItems.forEach((item) => {
+          const active = item.dataset.screen === name || (name === 'insights' && item.dataset.screen === 'history');
+          item.classList.toggle('active', active);
+          if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
+        });
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      }
+
+      document.querySelectorAll('[data-go]').forEach((el) => {
+        el.addEventListener('click', () => showScreen(el.dataset.go));
+      });
+
+      navItems.forEach((item) => item.addEventListener('click', () => showScreen(item.dataset.screen)));
+
+      document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.classList.toggle('selected');
+          chip.setAttribute('aria-pressed', String(pressed));
+        });
+      });
+
+      document.querySelectorAll('.switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const on = sw.classList.toggle('on');
+          sw.setAttribute('aria-checked', String(on));
+        });
+      });
+
+      const themeToggle = document.getElementById('themeToggle');
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeToggle.textContent = dark ? '☀️' : '🌓';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        if (themeMediaLight) themeMediaLight.setAttribute('content', dark ? '#101420' : '#f6f7fb');
+        if (themeMediaDark) themeMediaDark.setAttribute('content', dark ? '#101420' : '#f6f7fb');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+
+  <noscript>
+    <p class="notice" style="margin:16px">Esta GUI prototipo necesita JavaScript para cambiar pantallas y alternar controles visuales. No usa red, no recopila datos y no envía nada.</p>
+  </noscript>
+</body>
+</html>

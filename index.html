@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CocinaYA — Tienda de objetos de cocina</title>
+  <style>
+    :root {
+      --color-primario: #c1440e;
+      --color-fondo: #faf7f2;
+      --color-texto: #333;
+      --color-suave: #777;
+      --color-borde: #e5e0d8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.5;
+    }
+
+    /* ---------- Cabecera ---------- */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--color-borde);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-primario);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--color-texto);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--color-primario); }
+
+    .carrito {
+      background: var(--color-primario);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--color-suave);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--color-primario);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .boton:hover { opacity: 0.9; }
+
+    /* ---------- Categorías ---------- */
+    .seccion {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .categorias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .categoria {
+      background: #fff;
+      border: 1px solid var(--color-borde);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--color-texto);
+      font-weight: 600;
+    }
+
+    .categoria:hover { border-color: var(--color-primario); }
+    .categoria .icono { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+    /* ---------- Productos ---------- */
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .producto {
+      background: #fff;
+      border: 1px solid var(--color-borde);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .producto .imagen {
+      font-size: 4rem;
+      text-align: center;
+      padding: 1.5rem 0;
+      background: var(--color-fondo);
+      border-radius: 8px;
+    }
+
+    .producto h3 { font-size: 1.05rem; }
+
+    .precio {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primario);
+    }
+
+    .producto .boton { margin-top: auto; text-align: center; }
+
+    /* ---------- Pie ---------- */
+    footer {
+      background: #2b2b2b;
+      color: #ddd;
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    footer small { color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a class="logo" href="#">🍳 CocinaYA</a>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="carrito" href="#">🛒 Carrito</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <h1>Todo lo que necesitas para tu cocina</h1>
+      <p>Sartenes, ollas, cuchillos, vajilla y pequeño electrodoméstico. Calidad a buen precio, envío a toda España.</p>
+      <a class="boton" href="#productos">Ver productos</a>
+    </section>
+
+    <!-- Categorías -->
+    <section class="seccion" id="categorias">
+      <h2>Categorías</h2>
+      <div class="categorias">
+        <a class="categoria" href="#"><span class="icono">🍳</span>Cocinar</a>
+        <a class="categoria" href="#"><span class="icono">🔪</span>Cuchillería</a>
+        <a class="categoria" href="#"><span class="icono">🍽️</span>Vajilla</a>
+        <a class="categoria" href="#"><span class="icono">🍶</span>Vasos y cristalería</a>
+        <a class="categoria" href="#"><span class="icono">📦</span>Almacenamiento</a>
+        <a class="categoria" href="#"><span class="icono">🌀</span>Electrodomésticos</a>
+      </div>
+    </section>
+
+    <!-- Productos destacados -->
+    <section class="seccion" id="productos">
+      <h2>Productos destacados</h2>
+      <div class="productos">
+
+        <article class="producto">
+          <div class="imagen">🍳</div>
+          <h3>Sartén antiadherente 24 cm</h3>
+          <p class="precio">29,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🍲</div>
+          <h3>Olla de acero inoxidable 3 L</h3>
+          <p class="precio">39,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🔪</div>
+          <h3>Juego de cuchillos de chef (3 piezas)</h3>
+          <p class="precio">24,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🥄</div>
+          <h3>Espátula de silicona</h3>
+          <p class="precio">7,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🪚</div>
+          <h3>Tabla de cortar de bambú</h3>
+          <p class="precio">14,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🥤</div>
+          <h3>Juego de vasos de vidrio (4 unidades)</h3>
+          <p class="precio">12,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🌀</div>
+          <h3>Batidora de mano 500 W</h3>
+          <p class="precio">34,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+        <article class="producto">
+          <div class="imagen">🍽️</div>
+          <h3>Mantel de algodón</h3>
+          <p class="precio">19,99 €</p>
+          <button class="boton">Añadir al carrito</button>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacto">
+    <p><strong>CocinaYA</strong> · Tienda de objetos de cocina</p>
+    <p>contacto@cocinaya.es · 900 000 000</p>
+    <small>Borrador de diseño · sin funcionalidad real</small>
+  </footer>
+
+</body>
+</html>
