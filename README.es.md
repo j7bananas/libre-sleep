@@ -13,6 +13,17 @@
 
 ---
 
+> ### 📲 Descargar el APK del prototipo
+>
+> **[⬇️ Descargar `libre-sleep-v1.0.0-alpha-arm64.apk`](https://github.com/j7bananas/libre-sleep/releases/download/v1.0.0-alpha/libre-sleep-v1.0.0-alpha-arm64.apk)**
+> · 14,6 MB · `arm64-v8a` · Android 7.0+ (API 24+)
+>
+> `SHA-256: fdf5796b2b1dac5dc351977db750293d75d2a1fbe5fcb5f4558157f3bd54054c`
+>
+> Esta alpha está firmada con una **clave de depuración** solo para pruebas: no es la firma de F-Droid ni de producción. Pasos de instalación: [docs/INSTALL.es.md](docs/INSTALL.es.md).
+
+---
+
 ## Descripción general
 
 **Libre Sleep** es una aplicación Android de código abierto que analiza tu sueño mediante **fusión de sensores en el dispositivo** (acelerómetro + micrófono), clasifica las fases del sueño, te despierta suavemente durante el **sueño ligero** dentro de una ventana de tiempo configurable y muestra estadísticas históricas de tu descanso.
@@ -78,7 +89,7 @@ Está diseñada como una alternativa libre y privada a aplicaciones comerciales 
 
 ## Requisitos
 
-- **Android 8.0 (API 26) o superior.**
+- **Android 7.0 (API 24) o superior.**
 - No se necesita conexión a internet en ningún momento.
 - Opcional: micrófono, sensor de actividad física y exención de optimización de batería para una mejor precisión.
 
@@ -176,7 +187,8 @@ La inclusión en el repositorio oficial de F-Droid requiere una compilación rep
 - [ ] Motor de alarma inteligente (`AlarmManager.setAlarmClock`)
 - [ ] Interfaz del generador de ruido procedural
 - [ ] Pantallas de hipnograma y estadísticas
-- [ ] Compilación APK reproducible + GitHub Release con SHA-256
+- [x] APK del prototipo publicado en GitHub Releases con SHA-256 (firmado con clave de depuración)
+- [ ] Compilación reproducible + firma de producción
 - [ ] Envío de metadatos a F-Droid
 
 ---
