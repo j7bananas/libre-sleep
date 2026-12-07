@@ -160,7 +160,7 @@ The design targets **OWASP MASVS-L2** and the OWASP Mobile Top 10. See [docs/ARC
 
 Libre Sleep is **F-Droid ready by design**: no proprietary dependencies, no Google Play Services, no Firebase, no ads or tracking anti-features, and no closed-source blobs.
 
-Inclusion in the official F-Droid repository requires a reproducible build from source. The metadata recipe is prepared in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#f-droid-metadata) and will be submitted to `fdroiddata` when the first stable release is tagged.
+Inclusion in the official F-Droid repository requires a reproducible build from source. The metadata recipe is prepared in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#5-f-droid-metadata) and will be submitted to `fdroiddata` when the first stable release is tagged.
 
 > **Important:** F-Droid builds from source and signs with its **own key**. An APK from F-Droid and an APK from GitHub Releases may have **different signatures** — uninstall one before switching to the other.
 

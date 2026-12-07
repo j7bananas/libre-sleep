@@ -160,7 +160,7 @@ El diseño apunta a **OWASP MASVS-L2** y al OWASP Mobile Top 10. Consulta [docs/
 
 Libre Sleep es **compatible con F-Droid por diseño**: sin dependencias propietarias, sin Google Play Services, sin Firebase, sin anuncios ni rastreadores y sin binarios de código cerrado.
 
-La inclusión en el repositorio oficial de F-Droid requiere una compilación reproducible desde el código fuente. La receta de metadatos está preparada en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#f-droid-metadata) y se enviará a `fdroiddata` cuando se etiquete la primera versión estable.
+La inclusión en el repositorio oficial de F-Droid requiere una compilación reproducible desde el código fuente. La receta de metadatos está preparada en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#5-metadatos-de-f-droid) y se enviará a `fdroiddata` cuando se etiquete la primera versión estable.
 
 > **Importante:** F-Droid compila desde el código y firma con **su propia clave**. Un APK de F-Droid y otro de GitHub Releases pueden tener **firmas distintas**: desinstala uno antes de cambiar al otro.
 
