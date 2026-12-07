@@ -1,0 +1,34 @@
+Libre Sleep is a privacy-first sleep tracker and smart alarm for Android.
+
+TRACK YOUR SLEEP ON-DEVICE
+• Accelerometer and microphone analysis runs entirely on your phone.
+• Sleep stages: Awake, REM, Light and Deep, computed in 30-second epochs.
+• Optional sound analysis with ephemeral RAM buffers — raw audio is never stored.
+
+WAKE UP GENTLY
+• Set a deadline and a flexible wake-up window (for example 06:30 to 07:00).
+• The alarm fires at the first light-sleep transition inside the window.
+• A hard fallback at the deadline guarantees you never oversleep.
+• Gradual volume crescendo instead of a stressful jump.
+
+SLEEP SOUNDS
+• Procedurally generated white, pink and brown noise — no large audio files.
+• Mixable ambience and a sleep timer with fade-out.
+
+INSIGHTS
+• Hypnogram for every night.
+• Weekly and monthly trends, sleep efficiency and a Sleep Quality Index.
+• All statistics are computed locally.
+
+PRIVATE BY DESIGN
+• No account, no sign-up, no cloud.
+• No ads, no analytics, no trackers.
+• No INTERNET permission: the app cannot send data anywhere.
+• Encrypted local storage with SQLCipher and Android Keystore.
+• Optional biometric lock for sensitive screens.
+
+FREE SOFTWARE
+• Licensed under the GNU GPLv3.
+• Auditable, reproducible and F-Droid friendly.
+
+Note: Libre Sleep is not a medical device and does not diagnose or treat any condition.

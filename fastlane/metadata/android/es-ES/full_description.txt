@@ -1,0 +1,34 @@
+Libre Sleep es un rastreador de sueño y despertador inteligente para Android centrado en la privacidad.
+
+RASTREA TU SUEÑO EN EL DISPOSITIVO
+• El análisis con acelerómetro y micrófono se ejecuta íntegramente en tu teléfono.
+• Fases del sueño: Despierto, REM, Ligero y Profundo, calculadas en épocas de 30 segundos.
+• Análisis de sonido opcional con búferes efímeros en RAM: el audio crudo nunca se guarda.
+
+DESPIERTA SUAVEMENTE
+• Define una hora límite y una ventana de despertar flexible (por ejemplo, 06:30 a 07:00).
+• La alarma se dispara en la primera transición a sueño ligero dentro de la ventana.
+• Un respaldo obligatorio a la hora límite garantiza que nunca te quedes dormido.
+• Volumen en crescendo gradual, sin sustos estresantes.
+
+SONIDOS PARA DORMIR
+• Ruido blanco, rosa y marrón generado proceduralmente: sin archivos de audio pesados.
+• Ambientes mezclables y temporizador con desvanecimiento.
+
+ESTADÍSTICAS
+• Hipnograma de cada noche.
+• Tendencias semanales y mensuales, eficiencia del sueño e Índice de Calidad del Sueño.
+• Todas las estadísticas se calculan en local.
+
+PRIVACIDAD POR DISEÑO
+• Sin cuenta, sin registro, sin nube.
+• Sin anuncios, sin analíticas, sin rastreadores.
+• Sin permiso de INTERNET: la app no puede enviar datos a ningún sitio.
+• Almacenamiento local cifrado con SQLCipher y Android Keystore.
+• Bloqueo biométrico opcional para pantallas sensibles.
+
+SOFTWARE LIBRE
+• Licencia GNU GPLv3.
+• Auditable, reproducible y compatible con F-Droid.
+
+Nota: Libre Sleep no es un dispositivo médico y no diagnostica ni trata ninguna afección.
