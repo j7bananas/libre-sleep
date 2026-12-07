@@ -1,0 +1,61 @@
+# ========================================================
+# Libre Sleep - Root .gitignore (Strict Admin & Security)
+# ========================================================
+
+# 1. Private Security, Keys & Keystores (CRITICAL - DO NOT PUBLISH)
+*.jks
+*.keystore
+*.key
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+signing.properties
+keystore.properties
+
+# 2. Local Environment & Secrets
+.env
+.env.*
+!.env.example
+local.properties
+admin-private/
+secrets/
+*.secret
+
+# 3. Dependencies & Package Managers
+node_modules/
+.pnp
+.pnp.js
+
+# 4. Expo & Mobile Builds
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+expo-env.d.ts
+
+# 5. Native Android / iOS Build Artifacts
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+.cxx/
+/ios/
+/android/
+
+# 6. Logs & Diagnostics
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# 7. OS & IDE Configuration
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
