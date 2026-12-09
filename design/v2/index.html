@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Libre Sleep · Nocturne — prototipo v2</title>
+<meta name="description" content="Rediseño interactivo del prototipo Libre Sleep: tipografía editorial, movimiento cuidado y todos los flujos funcionando." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080f'/%3E%3Cpath d='M25.2 19.4A10.4 10.4 0 0 1 12.6 6.8a10.6 10.6 0 1 0 12.6 12.6Z' fill='none' stroke='%23e8d5ab' stroke-width='1.4'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="studio">
+  <header class="studio-head">
+    <div class="brandline">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M25.2 19.4A10.4 10.4 0 0 1 12.6 6.8a10.6 10.6 0 1 0 12.6 12.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="23.4" cy="8.6" r="1" fill="currentColor"/><circle cx="26.9" cy="12.4" r=".7" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <p class="eyebrow">Libre Sleep · rediseño</p>
+        <h1>Nocturne <em>v2</em></h1>
+      </div>
+    </div>
+    <p class="lede">
+      Tipografía editorial, profundidad sutil y movimiento con propósito. Todos los botones hacen algo:
+      crea y edita alarmas, registra una noche, mezcla ruido real, filtra el historial y revisa tus métricas.
+    </p>
+    <div class="jump" id="jump" role="tablist" aria-label="Ir a pantalla">
+      <button class="jump-btn" data-go="home" role="tab" aria-selected="true">Noche</button>
+      <button class="jump-btn" data-go="sleep" role="tab" aria-selected="false">Sueño</button>
+      <button class="jump-btn" data-go="alarms" role="tab" aria-selected="false">Alarmas</button>
+      <button class="jump-btn" data-go="sounds" role="tab" aria-selected="false">Sonidos</button>
+      <button class="jump-btn" data-go="data" role="tab" aria-selected="false">Datos</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="phone-inner">
+        <div class="statusbar" aria-hidden="true">
+          <span class="sb-time" id="sbTime">23:41</span>
+          <span class="sb-island"></span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 18 12" fill="none"><path d="M1 9.5h2M5 7.5h2M9 5.5h2M13 3.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 16 12" fill="none"><path d="M8 10.6 1.4 4A9.3 9.3 0 0 1 14.6 4L8 10.6Z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 24 12" fill="none"><rect x="1" y="2.4" width="19" height="7.2" rx="2" stroke="currentColor" stroke-width="1.1"/><rect x="3" y="4.2" width="15" height="3.6" rx="1" fill="currentColor"/><path d="M21.6 5v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+
+        <main class="app" id="app">
+          <!-- ======================= NOCHE ======================= -->
+          <section class="screen" data-screen="home" aria-label="Noche">
+            <div class="topbar">
+              <div>
+                <p class="kicker" id="todayLabel">Mié 9 dic · 11:41 PM</p>
+                <h2 class="display greeting">
+                  <span id="greetTime">Buenas noches</span>
+                  <em id="greetName" hidden>Esteban</em>
+                </h2>
+              </div>
+              <button class="iconbtn rise" id="openSettings" aria-label="Ajustes">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h7M17 7h3M4 17h3M13 17h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="14" cy="7" r="2.2" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="1.3"/></svg>
+              </button>
+            </div>
+
+            <article class="hero rise" aria-labelledby="nextAlarmLabel">
+              <p class="kicker" id="nextAlarmLabel">Próxima alarma</p>
+              <div class="hero-row">
+                <div class="hero-time">
+                  <span class="bigtime-row">
+                    <span class="bigtime" id="nextAlarmTime">7:30</span>
+                    <span class="mer" id="nextAlarmMer">AM</span>
+                  </span>
+                  <span class="countdown" id="nextAlarmIn">en 7 h 49 min</span>
+                </div>
+                <div class="orbit" aria-hidden="true">
+                  <span class="orbit-track"></span>
+                  <span class="orbit-dot"></span>
+                  <span class="orbit-core">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+              </div>
+              <p class="hero-meta" id="nextAlarmMeta">Trabajo · Lun–Vie · ventana 30 min</p>
+              <div class="hero-actions">
+                <button class="btn primary" id="sleepNow">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 1 0 7.4 7.4A6 6 0 0 1 10 2.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  Dormir ahora
+                </button>
+                <button class="btn ghost" id="newAlarmHome">Nueva alarma</button>
+              </div>
+            </article>
+
+            <div class="split rise">
+              <article class="panel pad" aria-labelledby="lastNightLabel">
+                <div class="row-between">
+                  <p class="kicker" id="lastNightLabel">Anoche</p>
+                  <span class="pill tiny" id="lastNightVerdict" hidden>Bien</span>
+                </div>
+                <p class="midnum" id="lastNightDuration">7 h 12 min</p>
+                <p class="small" id="lastNightMeta">Calidad 84 · 4 despertares</p>
+                <div class="minihypno" id="lastNightHypno" aria-hidden="true"></div>
+                <button class="linkbtn" data-go="data">Ver detalle <span aria-hidden="true">↗</span></button>
+              </article>
+              <article class="panel pad" aria-labelledby="streakLabel">
+                <p class="kicker" id="streakLabel">Racha</p>
+                <p class="midnum"><span id="streakDays">0</span> <span class="unit">noches</span></p>
+                <p class="small" id="streakMeta">Empieza esta noche</p>
+                <div class="weekbars" id="weekBars" aria-hidden="true"></div>
+              </article>
+            </div>
+
+            <article class="panel rise">
+              <div class="row-between">
+                <div>
+                  <p class="kicker">Sonidos</p>
+                  <p class="small dim">Generados en vivo, sin archivos ni red.</p>
+                </div>
+                <button class="linkbtn" data-go="sounds">Mezclar <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="pillrow" id="quickSounds">
+                <button class="pill action" data-quick="brown">Marrón</button>
+                <button class="pill action" data-quick="rain">Lluvia</button>
+                <button class="pill action" data-quick="ocean">Olas</button>
+                <button class="pill action" data-quick="wind">Viento</button>
+                <button class="pill action" data-quick="white">Blanco</button>
+              </div>
+            </article>
+          </section>
+
+          <!-- ======================= SUEÑO ======================= -->
+          <section class="screen" data-screen="sleep" aria-label="Sueño">
+            <div class="topbar">
+              <div>
+                <p class="kicker" id="sleepKicker">Seguimiento</p>
+                <h2 class="display" id="sleepTitle">Esta <em>noche</em></h2>
+              </div>
+              <span class="pill tiny live" id="sleepBadge" hidden><i></i>En vivo</span>
+            </div>
+
+            <div id="sleepIdle">
+              <div class="breathe" aria-hidden="true">
+                <span class="breathe-ring"></span>
+                <span class="breathe-ring r2"></span>
+                <span class="breathe-core">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <p class="prose rise">Coloca el teléfono en la cama, activa el modo avión si quieres y pulsa empezar.
+                Los sensores se leen en el dispositivo; nada se escribe en red.</p>
+              <button class="btn primary wide rise" id="startSleep">Iniciar noche</button>
+              <p class="fineprint rise">Permisos de micrófono y actividad física · audio solo en RAM</p>
+            </div>
+
+            <div id="sleepLive" hidden>
+              <p class="elapsed" id="elapsed" aria-live="polite">00:00:00</p>
+              <p class="small center" id="stageNow">Fase estimada · <strong>Ligero</strong></p>
+              <canvas id="wave" class="wave" width="720" height="200" aria-hidden="true"></canvas>
+              <div class="livenums">
+                <div><span class="kicker">Calidad</span><p class="midnum" id="liveQuality">—</p></div>
+                <div><span class="kicker">Despertares</span><p class="midnum" id="liveWakes">0</p></div>
+                <div><span class="kicker">Ruido</span><p class="midnum" id="liveNoise">—</p></div>
+              </div>
+              <div class="sleep-actions">
+                <button class="btn danger" id="stopSleep">Terminar noche</button>
+                <button class="btn ghost" id="quickNote">Añadir nota</button>
+              </div>
+              <div class="sensorrow rise" aria-label="Sensores activos">
+                <span class="pill tiny"><i class="dot"></i>Acelerómetro</span>
+                <span class="pill tiny"><i class="dot"></i>Micrófono</span>
+                <span class="pill tiny"><i class="dot"></i>Batería 84 %</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================= ALARMAS ======================= -->
+          <section class="screen" data-screen="alarms" aria-label="Alarmas">
+            <div class="topbar">
+              <div>
+                <p class="kicker">Alarma inteligente</p>
+                <h2 class="display">Tus <em>alarmas</em></h2>
+              </div>
+              <button class="btn primary compact" id="addAlarm">Nueva</button>
+            </div>
+
+            <div class="alarm-list" id="alarmList" aria-live="polite"></div>
+
+            <p class="note rise">
+              <strong>Fallback garantizado.</strong> Si no se detecta sueño ligero, suena exactamente a la hora límite.
+            </p>
+          </section>
+
+          <!-- ======================= SONIDOS ======================= -->
+          <section class="screen" data-screen="sounds" aria-label="Sonidos">
+            <div class="topbar">
+              <div>
+                <p class="kicker">Ruido generado en vivo</p>
+                <h2 class="display">Sonidos <em>para dormir</em></h2>
+              </div>
+              <span class="pill tiny" id="timerBadge" hidden>—</span>
+            </div>
+
+            <p class="small dim sounds-hint">Siete paisajes sonoros, sintetizados en vivo · desliza para verlos todos.</p>
+
+            <article class="panel pad rise">
+              <div class="row-between">
+                <span class="kicker">Mezcla</span>
+                <label class="slider-wrap">
+                  <span class="sr-only">Volumen</span>
+                  <input type="range" id="masterVol" min="0" max="100" value="55" />
+                  <output id="volOut" class="small" aria-live="off">55 %</output>
+                </label>
+              </div>
+              <div class="segmented wide" id="timerRow" role="group" aria-label="Temporizador">
+                <button type="button" data-timer="15">15 min</button>
+                <button type="button" data-timer="30">30 min</button>
+                <button type="button" data-timer="60">60 min</button>
+                <button type="button" data-timer="0">Sin límite</button>
+              </div>
+              <button class="btn ghost smallbtn" id="stopAll">Detener todo</button>
+            </article>
+
+            <div class="sound-list" id="soundList"></div>
+          </section>
+
+          <!-- ======================= DATOS ======================= -->
+          <section class="screen" data-screen="data" aria-label="Datos">
+            <div class="topbar">
+              <div>
+                <p class="kicker">Historial e insights</p>
+                <h2 class="display">Tu <em>descanso</em></h2>
+              </div>
+            </div>
+
+            <div class="segmented wide" id="dataTabs" role="tablist" aria-label="Vista de datos">
+              <button role="tab" aria-selected="true" data-dataview="history">Historial</button>
+              <button role="tab" aria-selected="false" data-dataview="insights">Insights</button>
+            </div>
+
+            <div id="viewHistory">
+              <div class="pillrow" id="historyFilters" role="group" aria-label="Filtrar noches">
+                <button class="pill action" data-filter="all">Todas</button>
+                <button class="pill action" data-filter="good">Buenas</button>
+                <button class="pill action" data-filter="fair">Regulares</button>
+                <button class="pill action" data-filter="poor">Malas</button>
+              </div>
+              <div class="night-list" id="nightList"></div>
+              <div class="history-actions">
+                <button class="btn ghost smallbtn" id="exportJson">Exportar JSON</button>
+                <button class="btn ghost smallbtn" id="exportCsv">Exportar CSV</button>
+              </div>
+              <p class="fineprint" style="text-align:left">El historial se conserva 6 meses; las noches más antiguas se eliminan automáticamente.</p>
+            </div>
+
+            <div id="viewInsights" hidden>
+              <div class="segmented" id="periodTabs" role="tablist" aria-label="Periodo">
+                <button role="tab" aria-selected="true" data-period="7">7 noches</button>
+                <button role="tab" aria-selected="false" data-period="30">30 noches</button>
+              </div>
+              <article class="panel pad insight-hero">
+                <div class="quality-ring" id="qualityRing">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="48" />
+                    <circle class="ring-fg" cx="60" cy="60" r="48" id="qualityArc" />
+                  </svg>
+                  <div class="ring-label"><strong id="qualityValue">84</strong><span>calidad<br>media</span></div>
+                </div>
+                <div class="insight-copy">
+                  <p class="kicker">Promedio del periodo</p>
+                  <p class="midnum" id="avgDuration">7 h 12 min</p>
+                  <p class="small" id="insightLine">Duermes 34 min más que la semana pasada.</p>
+                </div>
+              </article>
+              <article class="panel pad">
+                <p class="kicker">Duración por noche</p>
+                <div class="barchart" id="durationChart"></div>
+              </article>
+              <div class="split">
+                <article class="panel pad">
+                  <p class="kicker">Fases</p>
+                  <div class="donut" id="stageDonut"></div>
+                  <ul class="legend" id="stageLegend"></ul>
+                </article>
+                <article class="panel pad">
+                  <p class="kicker">Constancia</p>
+                  <p class="midnum" id="consistency">92 %</p>
+                  <p class="small">Noches registradas</p>
+                  <p class="midnum" id="nightsCount">12</p>
+                  <p class="small">Mejor noche</p>
+                  <p class="small strong" id="bestNight">—</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+          <button data-go="home" aria-selected="true" aria-label="Noche">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Noche</span>
+          </button>
+          <button data-go="sleep" aria-selected="false" aria-label="Sueño">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.4l1.8-5 3 10 2.4-7 1.8 4H21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Sueño</span>
+          </button>
+          <button data-go="alarms" aria-selected="false" aria-label="Alarmas">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.4 5.4 1.4 5.4H4.6S6 13 6 9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Alarmas</span>
+          </button>
+          <button data-go="sounds" aria-selected="false" aria-label="Sonidos">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 14c1.5-4 3-4 4.5 0s3 4 4.5 0 3-4 4.5 0 3 4 4.5 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Sonidos</span>
+          </button>
+          <button data-go="data" aria-selected="false" aria-label="Datos">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Datos</span>
+          </button>
+        </nav>
+
+        <div class="scrim" id="scrim" hidden></div>
+
+        <!-- ============ HOJA: ALARMA ============ -->
+        <div class="sheet" id="alarmSheet" role="dialog" aria-modal="true" aria-labelledby="alarmSheetTitle" hidden>
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <h3 id="alarmSheetTitle">Nueva alarma</h3>
+            <button class="iconbtn" data-close-sheet aria-label="Cerrar">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <div class="field">
+              <span>Hora</span>
+              <div class="timepick">
+                <select id="alarmHour" aria-label="Hora"></select>
+                <span class="colon" aria-hidden="true">:</span>
+                <select id="alarmMinute" aria-label="Minutos"></select>
+                <div class="segmented meridiem" id="alarmMeridiem" role="group" aria-label="AM o PM">
+                  <button type="button" data-mer="AM" aria-selected="true">AM</button>
+                  <button type="button" data-mer="PM" aria-selected="false">PM</button>
+                </div>
+              </div>
+            </div>
+            <label class="field">
+              <span>Etiqueta</span>
+              <input type="text" id="alarmLabel" placeholder="Trabajo" maxlength="28" />
+            </label>
+            <div class="field">
+              <span>Días</span>
+              <div class="dayrow" id="alarmDays" role="group" aria-label="Días de la semana">
+                <button type="button" data-day="1">L</button><button type="button" data-day="2">M</button><button type="button" data-day="3">X</button><button type="button" data-day="4">J</button><button type="button" data-day="5">V</button><button type="button" data-day="6">S</button><button type="button" data-day="0">D</button>
+              </div>
+            </div>
+            <div class="field">
+              <span>Ventana inteligente</span>
+              <div class="segmented" id="alarmSmart" role="group">
+                <button type="button" data-smart="0">Exacta</button>
+                <button type="button" data-smart="15">15</button>
+                <button type="button" data-smart="30">30</button>
+                <button type="button" data-smart="45">45</button>
+                <button type="button" data-smart="60">60 min</button>
+              </div>
+            </div>
+            <div class="field">
+              <span>Snooze</span>
+              <div class="segmented" id="alarmSnooze" role="group">
+                <button type="button" data-snooze="0">No</button>
+                <button type="button" data-snooze="5">5</button>
+                <button type="button" data-snooze="9">9</button>
+                <button type="button" data-snooze="10">10 min</button>
+              </div>
+            </div>
+            <div class="field">
+              <span>Desafío para apagar</span>
+              <div class="pillrow" id="alarmChallenge">
+                <button type="button" class="pill action" data-challenge="none">Ninguno</button>
+                <button type="button" class="pill action" data-challenge="math">Mates</button>
+                <button type="button" class="pill action" data-challenge="shake">Agitar</button>
+                <button type="button" class="pill action" data-challenge="nfc">NFC</button>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-foot">
+            <button class="btn danger ghosted" id="deleteAlarm" hidden>Eliminar</button>
+            <button class="btn primary grow" id="saveAlarm">Guardar alarma</button>
+          </div>
+        </div>
+
+        <!-- ============ HOJA: AJUSTES ============ -->
+        <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <h3 id="settingsTitle">Ajustes</h3>
+            <button class="iconbtn" data-close-sheet aria-label="Cerrar">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <div class="switchrow">
+              <div><p>Movimiento reducido</p><span class="small dim">Desactiva animaciones y parallax.</span></div>
+              <button class="switch" id="reduceMotion" role="switch" aria-checked="false" aria-label="Movimiento reducido"><span></span></button>
+            </div>
+            <div class="switchrow">
+              <div><p>Mantener pantalla encendida</p><span class="small dim">Durante el seguimiento de la noche.</span></div>
+              <button class="switch" id="keepAwake" role="switch" aria-checked="false" aria-label="Mantener pantalla encendida"><span></span></button>
+            </div>
+            <div class="switchrow">
+              <div><p>Aviso al guardar la noche</p><span class="small dim">Resumen al terminar el seguimiento.</span></div>
+              <button class="switch" id="saveSummary" role="switch" aria-checked="true" aria-label="Aviso al guardar la noche"><span></span></button>
+            </div>
+            <div class="settings-links">
+              <button class="linkbtn" id="changeName">Cambiar nombre</button>
+              <button class="linkbtn" id="demoData">Cargar datos de demostración</button>
+              <button class="linkbtn" id="clearHistory">Borrar historial</button>
+              <button class="linkbtn" id="exportAll">Exportar todos los datos</button>
+            </div>
+            <p class="note small">El historial se conserva <strong>6 meses</strong> y después se elimina automáticamente, como una caché. Libre Sleep no declara el permiso de INTERNET: todo ocurre en el dispositivo.</p>
+            <p class="fineprint">Prototipo visual v2 · No es un dispositivo médico.</p>
+          </div>
+        </div>
+
+        <!-- ============ HOJA: NOTA ============ -->
+        <div class="sheet" id="noteSheet" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <h3 id="noteTitle">Nota rápida</h3>
+            <button class="iconbtn" data-close-sheet aria-label="Cerrar">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <label class="field">
+              <span>¿Cómo te sientes?</span>
+              <textarea id="noteText" rows="3" placeholder="Cafeína a las 18:00, cena ligera…"></textarea>
+            </label>
+            <div class="pillrow" id="noteTags">
+              <button type="button" class="pill action" data-tag="Cafeína">Cafeína</button>
+              <button type="button" class="pill action" data-tag="Estrés">Estrés</button>
+              <button type="button" class="pill action" data-tag="Ejercicio">Ejercicio</button>
+              <button type="button" class="pill action" data-tag="Pantalla">Pantalla</button>
+            </div>
+          </div>
+          <div class="sheet-foot">
+            <button class="btn primary grow" id="saveNote">Añadir a la noche</button>
+          </div>
+        </div>
+
+        <!-- ============ MODAL: BIENVENIDA ============ -->
+        <div class="modal" id="onboardModal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle" hidden>
+          <div class="modal-card">
+            <p class="kicker">Bienvenido</p>
+            <h3 id="onboardTitle">¿Cómo quieres que te llamemos?</h3>
+            <p class="small">Solo se guarda en este dispositivo y aparece en tu saludo de buenas noches.</p>
+            <label class="field onboard-field">
+              <span>Tu nombre</span>
+              <input type="text" id="onboardName" maxlength="28" placeholder="Esteban" autocomplete="given-name" />
+            </label>
+            <div class="modal-actions">
+              <button class="btn primary grow" id="onboardSave">Empezar</button>
+              <button class="btn ghost" id="onboardSkip">Ahora no</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ MODAL: RESUMEN ============ -->
+        <div class="modal" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle" hidden>
+          <div class="modal-card">
+            <p class="kicker">Noche registrada</p>
+            <h3 id="summaryTitle">Buen descanso</h3>
+            <p class="midnum" id="summaryDuration">7 h 12 min</p>
+            <div class="summary-grid" id="summaryGrid"></div>
+            <div class="modal-actions">
+              <button class="btn primary grow" id="summaryOk">Ver en historial</button>
+              <button class="btn ghost" data-close-modal>Hecho</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <div class="note-card">
+        <p class="kicker">Qué cambia en esta versión</p>
+        <ul class="bullets">
+          <li><b>Tipografía editorial:</b> Fraunces para cifras y títulos, Manrope para la interfaz. Nada de looks de plantilla.</li>
+          <li><b>Hora siempre en 12 h:</b> alarmas, portada y reloj con AM/PM, sin formatos mezclados.</li>
+          <li><b>Historial honesto:</b> empieza vacío para quien acaba de instalar; las noches de más de 6 meses se purgan como caché.</li>
+          <li><b>Saludo personal:</b> un único formulario pregunta cómo llamarte y usa tu nombre en la portada.</li>
+          <li><b>Siete sonidos:</b> marrón, lluvia, blanco, olas, viento, ventilador y arroyo, sintetizados en vivo.</li>
+          <li><b>Nada se sale del recuadro:</b> nombres, etiquetas y cifras largas se ajustan o truncan con elegancia.</li>
+          <li><b>Movimiento con propósito:</b> entrada escalonada, anillo de respiración, onda en vivo, gráficas que se dibujan.</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <p class="kicker">Prueba esto</p>
+        <ol class="bullets numbered">
+          <li>Escribe tu nombre en la bienvenida y mira el saludo de la portada.</li>
+          <li>Crea una alarma a las <b>11:45 PM</b> y comprueba que todo se lee en 12 h.</li>
+          <li>Pulsa <b>Dormir ahora</b> y espera unos segundos: verás el cronómetro y la onda.</li>
+          <li>En <b>Sonidos</b>, prueba <b>Olas</b> o <b>Ventilador</b> y cambia el temporizador.</li>
+          <li>En <b>Ajustes</b>, carga los datos de demostración o borra el historial.</li>
+        </ol>
+      </div>
+      <div class="note-card">
+        <p class="kicker">Siguiente paso</p>
+        <p class="small dim">Si te gusta la dirección, lo porto a React Native con la misma tipografía, estados reales y builds nuevas. Nada se publica hasta que lo apruebes.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

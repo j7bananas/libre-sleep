@@ -1,6 +1,6 @@
 # 🌙 Libre Sleep
 
-> **Rastreador de sueño y despertador inteligente para Android, totalmente offline y centrado en la privacidad.**
+> **Rastreador de sueño y despertador real para Android, totalmente offline y centrado en la privacidad.**
 > Código abierto, sin cuenta, sin anuncios, sin rastreadores… y sin permiso de `INTERNET`.
 
 [![Licencia: GPL v3](https://img.shields.io/badge/Licencia-GPLv3-blue.svg)](LICENSE)
@@ -13,12 +13,12 @@
 
 ---
 
-> ### 📲 Descargar el APK del prototipo
+> ### 📲 Descargar el APK
 >
-> **[⬇️ Descargar `libre-sleep-v1.0.0-alpha-arm64.apk`](https://github.com/j7bananas/libre-sleep/releases/download/v1.0.0-alpha/libre-sleep-v1.0.0-alpha-arm64.apk)**
-> · 14,6 MB · `arm64-v8a` · Android 7.0+ (API 24+)
+> **[⬇️ Descargar `libre-sleep-v1.1.0-alpha-arm64.apk`](https://github.com/j7bananas/libre-sleep/releases/download/v1.1.0-alpha/libre-sleep-v1.1.0-alpha-arm64.apk)**
+> · 20,2 MB · `arm64-v8a` · Android 7.0+ (API 24+)
 >
-> `SHA-256: fdf5796b2b1dac5dc351977db750293d75d2a1fbe5fcb5f4558157f3bd54054c`
+> `SHA-256: 26fe855ecf3a640b86430764a221438f0b846417aa053a5ed48eb591862cf189`
 >
 > Esta alpha está firmada con una **clave de depuración** solo para pruebas: no es la firma de F-Droid ni de producción. Pasos de instalación: [docs/INSTALL.es.md](docs/INSTALL.es.md).
 
@@ -26,17 +26,23 @@
 
 ## Descripción general
 
-**Libre Sleep** es una aplicación Android de código abierto que analiza tu sueño mediante **fusión de sensores en el dispositivo** (acelerómetro + micrófono), clasifica las fases del sueño, te despierta suavemente durante el **sueño ligero** dentro de una ventana de tiempo configurable y muestra estadísticas históricas de tu descanso.
+**Libre Sleep** es una app Android de código abierto para **dormir mejor sin entregar tus datos**:
 
-Está diseñada como una alternativa libre y privada a aplicaciones comerciales como *Sleep Cycle*:
+- **Alarmas reales** programadas como notificaciones locales del sistema, con repetición semanal, posposición y formato de 12 horas (AM/PM).
+- **Seguimiento de la noche** con cronómetro real: al pulsar «Dormir ahora» se mide el tiempo dormido y, al terminar, la noche se guarda en el historial.
+- **Siete paisajes sonoros** sintetizados en el propio dispositivo (ruido marrón, lluvia, ruido blanco, olas, viento, ventilador y arroyo), mezclables, con volumen y temporizador con fundido.
+- **Historial e insights** calculados localmente: duración, calidad estimada, hipnograma aproximado, notas, factores y exportación a JSON/CSV.
+- **Guía de bienvenida única** que señala cada función la primera vez y puede repetirse desde Ajustes.
+
+> **Nota honesta:** esta versión **no usa sensores de sueño ni micrófono**. La duración es real (se mide con el reloj del teléfono), pero la calidad y las fases son **estimaciones a partir de esa duración** y se muestran como tales. No es un dispositivo médico ni un diagnóstico.
+
+Libre Sleep está diseñada como una alternativa libre y privada a aplicaciones comerciales como *Sleep Cycle*:
 
 - ❌ Sin cuenta, sin registro, sin nube.
 - ❌ Sin anuncios, sin analíticas, sin rastreadores.
 - ❌ Sin `android.permission.INTERNET`: la app es técnicamente incapaz de enviar datos a ningún sitio.
-- ✅ Todos los datos se guardan localmente y **cifrados** (SQLCipher / Android Keystore en la hoja de ruta nativa).
+- ✅ Datos guardados solo en el almacenamiento privado de la app (`allowBackup="false"`).
 - ✅ Software 100% libre bajo **GNU GPLv3**.
-
-> **Estado del proyecto — nota honesta:** el repositorio contiene actualmente el **prototipo de interfaz** (Expo / React Native) y la documentación completa de arquitectura. El pipeline nativo de sensores, la base de datos cifrada, el motor de alarma inteligente y la publicación en F-Droid están en la [hoja de ruta](#hoja-de-ruta). Da una estrella al repo para seguir el progreso.
 
 ---
 
@@ -50,48 +56,56 @@ Está diseñada como una alternativa libre y privada a aplicaciones comerciales 
 | Código fuente auditable | No | **Sí (GPLv3)** |
 | Anuncios / rastreadores | Sí | **Ninguno** |
 | Ubicación de los datos | Nube del proveedor | **Solo tu dispositivo** |
-| Almacenamiento local cifrado | No confirmado | **Sí (SQLCipher + Keystore, planificado)** |
-| Grabación de audio crudo | Posible | **Nunca se escribe en disco** |
-| Ruido blanco | Recursos descargados | **Generado proceduralmente** |
-| Ventana de despertar inteligente | Sí | **Sí (configurable)** |
+| Alarmas locales fiables | Sí | **Sí (notificaciones del sistema)** |
+| Sonidos para dormir | Recursos descargados | **Sintetizados en el dispositivo** |
+| Análisis con sensores | Sí | **No en esta versión (en hoja de ruta)** |
+| Ventana de despertar inteligente | Sí | **No en esta versión (en hoja de ruta)** |
 
 ---
 
 ## Características
 
-### Rastreo del sueño
-- Actigrafía basada en acelerómetro con batching por FIFO de hardware para bajo consumo.
-- Análisis opcional de micrófono con **búferes efímeros en RAM**: el audio crudo nunca se persiste.
-- Clasificador por fusión de sensores de fases **Despierto / REM / Ligero / Profundo** en épocas de 30 segundos.
-- Detección de eventos de ronquido, tos y ruido ambiental (sin almacenar contenido de voz).
+### Alarmas de verdad
+- Alarmas semanales por día, con etiqueta y posposición configurable (sin posposición, 5, 9 o 10 minutos).
+- Hora siempre en **formato de 12 horas con AM/PM**, incluida medianoche y mediodía.
+- Programadas con `expo-notifications` como notificaciones locales: suenan aunque la app esté cerrada y **sin internet**.
+- Acción **Posponer** desde la notificación del sistema.
+- Aviso claro si Android deniega el permiso de notificaciones o retrasa alarmas por ahorro de energía extremo.
 
-### Despertador inteligente
-- Ventana de despertar configurable (por ejemplo, 06:30 – 07:00).
-- Te despierta en la primera transición a **sueño ligero** dentro de la ventana.
-- Respaldo obligatorio al llegar a la hora límite, para que nunca te quedes dormido.
-- Volumen en crescendo gradual (curva sigmoide), sin sustos estresantes.
+### Seguimiento de la noche
+- Cronómetro real de la sesión, con opción de mantener la pantalla encendida.
+- Nota y factores (cafeína, alcohol, ejercicio, estrés, pantalla, dolor, medicación, luz) que se guardan con la noche.
+- Resumen al terminar con duración real y calidad/fases **marcadas como estimadas**.
+- La sesión sobrevive a cerrar la app: al volver, el cronómetro continúa.
 
 ### Sonidos para dormir
-- **Ruido blanco, rosa y marrón** generado proceduralmente en tiempo real (sin archivos de audio pesados).
-- Temporizador con desvanecimiento gradual.
-- Ambientes mezclables (lluvia, viento, chimenea) con recursos CC0.
+- Siete bucles WAV sintetizados y empaquetados: **marrón, lluvia, blanco, olas, viento, ventilador y arroyo**.
+- Mezcla de varios sonidos a la vez, control de volumen y temporizador de 15/30/60 minutos o sin límite.
+- Fundido final antes de detenerse y reproducción en segundo plano.
+- Todo se genera y reproduce en el dispositivo: no se descarga ni se transmite nada.
 
-### Estadísticas
-- Hipnograma (gráfica de fases del sueño) de cada noche.
-- Tendencias semanales y mensuales, eficiencia del sueño y un **Índice de Calidad del Sueño** propio.
-- Todas las estadísticas se calculan en el dispositivo: no se sube nada.
+### Historial, datos e insights
+- Historial **vacío para usuarios nuevos**: solo aparece lo que registres.
+- Purga automática de noches con más de **182 días** (~6 meses), tratadas como caché.
+- Filtros por calidad, hipnograma estimado, notas editables, eliminación con «Deshacer».
+- Insights de 7 o 30 noches: duración media, constancia, mejor noche, fases estimadas y lectura rápida.
+- Exportación a **JSON** y **CSV** mediante el menú de compartir del sistema.
+- Datos de demostración opcionales desde Ajustes, con confirmación.
 
 ### Accesibilidad y diseño
-- Interfaz Jetpack Compose / React Native con tema AMOLED negro puro.
-- Objetivos táctiles grandes, etiquetas para lectores de pantalla, tipografía dinámica y soporte de movimiento reducido.
+- Tema Nocturne oscuro con tipografía **Fraunces + Manrope**, animaciones suaves y movimiento reducido opcional.
+- Objetivos táctiles grandes, etiquetas para lectores de pantalla y textos que no se salen de su recuadro.
+- Guía con foco (spotlight) que señala portada, Sueño, Alarmas, Sonidos, Datos y Ajustes, una sola vez y repetible.
+- Un único formulario «¿Cómo quieres que te llamemos?» en la bienvenida y en Ajustes.
 
 ---
 
 ## Requisitos
 
-- **Android 7.0 (API 24) o superior.**
+- **Android 7.0 (API 24) o superior**, arquitectura `arm64-v8a` para el APK publicado.
 - No se necesita conexión a internet en ningún momento.
-- Opcional: micrófono, sensor de actividad física y exención de optimización de batería para una mejor precisión.
+- Permiso de **notificaciones** para que las alarmas suenen (Android 13+ lo pide la primera vez).
+- Permiso de **alarmas exactas** recomendado para que el sistema no retrase la alarma.
 
 > **iOS / iPhone:** F-Droid es una tienda **exclusiva de Android**; no existe F-Droid para iOS. Consulta [docs/INSTALL.es.md](docs/INSTALL.es.md#ios--iphone) para más detalles.
 
@@ -107,8 +121,8 @@ Está diseñada como una alternativa libre y privada a aplicaciones comerciales 
 
 | Método | Para quién | Dónde |
 |---|---|---|
-| **F-Droid** | La mayoría de usuarios, una vez publicado | Añadir el repositorio en F-Droid y buscar “Libre Sleep” |
 | **GitHub Releases (APK)** | Quien quiera la última compilación ya | [Releases](../../releases) |
+| **F-Droid** | La mayoría de usuarios, una vez publicado | Añadir el repositorio en F-Droid y buscar “Libre Sleep” |
 | **Compilar desde el código** | Desarrolladores y mantenedores de F-Droid | `npx expo prebuild` + Gradle |
 | **Vista de desarrollo** | Colaboradores | Expo Go / `npx expo start --android` |
 
@@ -141,13 +155,13 @@ libre-sleep/
 │   ├── INSTALL.md            # Guía de instalación Android / F-Droid (EN)
 │   ├── INSTALL.es.md         # Guía de instalación Android / F-Droid (ES)
 │   └── ARCHITECTURE.md       # Diseño del sistema, seguridad y hoja de ruta
+├── design/v2/                # Prototipo visual aprobado (HTML/CSS/JS)
 ├── libresleep-expo/          # Aplicación Expo / React Native
-│   ├── app/                  # Pantallas de Expo Router (pestañas)
-│   ├── src/                  # Componentes de UI y tema compartidos
-│   ├── assets/               # Iconos y pantallas de inicio
+│   ├── app/                  # Pantallas de Expo Router
+│   ├── src/                  # Estado, audio, notificaciones, tema y UI
+│   ├── assets/sounds/        # Los 7 bucles WAV sintetizados
 │   └── app.json              # Configuración (sin permiso de INTERNET)
-├── libresleep-gui.html       # Prototipo de interfaz HTML autónomo
-└── index.html                # Página de presentación del proyecto
+└── SHA256SUMS.txt            # Checksums de los APK publicados
 ```
 
 ---
@@ -157,13 +171,13 @@ libre-sleep/
 Libre Sleep se construye alrededor de la **minimización de datos** y el **procesamiento exclusivamente local**:
 
 1. **Sin capacidad de red.** No se declara `android.permission.INTERNET`, por lo que ni la app ni sus dependencias pueden abrir sockets.
-2. **Sin audio crudo en disco.** Las muestras del micrófono viven en un búfer circular en RAM; solo se usan características derivadas (energía, bandas espectrales).
-3. **Cifrado en reposo.** Los registros de sueño se guardan en una base de datos SQLCipher cuya clave está envuelta por el **Android Keystore** (TEE / StrongBox).
+2. **Sin micrófono ni sensores.** Esta versión no graba audio ni lee el acelerómetro; no hay datos biométricos que recoger.
+3. **Datos en el almacenamiento privado de la app.** El estado se guarda con AsyncStorage dentro del sandbox de Android. La app no lo comparte con terceros.
 4. **Sin extracción por copias de seguridad.** `android:allowBackup="false"` impide la extracción mediante `adb backup`.
-5. **Bloqueo biométrico opcional.** Las pantallas sensibles (historial, ajustes, exportación de datos) pueden exigir `BiometricPrompt`.
-6. **Manifiesto endurecido.** Todos los componentes usan `android:exported="false"`; los PendingIntent son inmutables; las pantallas sensibles usan `FLAG_SECURE`.
+5. **Sin cuentas ni servicios de terceros.** No hay login, analíticas, publicidad ni Google Play Services.
+6. **Exportación bajo tu control.** JSON/CSV se generan solo cuando lo pides y se comparten mediante el menú del sistema.
 
-El diseño apunta a **OWASP MASVS-L2** y al OWASP Mobile Top 10. Consulta [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+> El cifrado en reposo con SQLCipher/Keystore está en la hoja de ruta; esta alpha guarda el estado en el almacenamiento privado de la app, protegido por el sandbox de Android.
 
 ---
 
@@ -179,15 +193,18 @@ La inclusión en el repositorio oficial de F-Droid requiere una compilación rep
 
 ## Hoja de ruta
 
-- [x] Prototipo de interfaz (Expo Router, navegación de 6 pestañas, tema oscuro)
-- [x] Diseño de arquitectura y seguridad
-- [ ] Servicio de rastreo en primer plano + pipeline de sensores
-- [ ] Clasificador de fases del sueño en el dispositivo
-- [ ] Integración de SQLCipher + Android Keystore
-- [ ] Motor de alarma inteligente (`AlarmManager.setAlarmClock`)
-- [ ] Interfaz del generador de ruido procedural
-- [ ] Pantallas de hipnograma y estadísticas
-- [x] APK del prototipo publicado en GitHub Releases con SHA-256 (firmado con clave de depuración)
+- [x] Prototipo de interfaz y dirección visual Nocturne
+- [x] Port completo a Expo / React Native con datos persistentes
+- [x] Alarmas locales semanales con posposición y formato 12 h
+- [x] Seguimiento de duración real y resumen de la noche
+- [x] Siete sonidos sintetizados, mezcla, volumen y temporizador
+- [x] Historial, notas, filtros, insights y exportación JSON/CSV
+- [x] Guía de bienvenida única y repetible
+- [x] Purga automática del historial a los 182 días
+- [x] APK alpha publicado en GitHub Releases con SHA-256
+- [ ] Pipeline de sensores (acelerómetro/micrófono) y clasificador de fases real
+- [ ] Ventana de despertar inteligente en sueño ligero
+- [ ] Cifrado en reposo con SQLCipher + Android Keystore
 - [ ] Compilación reproducible + firma de producción
 - [ ] Envío de metadatos a F-Droid
 
@@ -214,7 +231,7 @@ Consulta [LICENSE](LICENSE) para el texto completo.
 
 ## Aviso legal
 
-Libre Sleep **no es un dispositivo médico** y no diagnostica ni trata ninguna afección. Las estimaciones de fases del sueño son aproximaciones derivadas de sensores de consumo. Si tienes dudas sobre tu sueño o tu salud, consulta a un profesional cualificado.
+Libre Sleep **no es un dispositivo médico** y no diagnostica ni trata ninguna afección. La duración se mide con el reloj del dispositivo; la calidad y las fases son estimaciones derivadas de esa duración. Si tienes dudas sobre tu sueño o tu salud, consulta a un profesional cualificado.
 
 ---
 

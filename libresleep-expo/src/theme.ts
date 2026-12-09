@@ -1,34 +1,56 @@
-export type ColorScheme = 'light' | 'dark';
-
-export const palette = {
-  light: {
-    bg: '#f6f7fb',
-    surface: '#ffffff',
-    surface2: '#eef1f7',
-    text: '#172033',
-    muted: '#667085',
-    line: '#d9deea',
-    primary: '#3155c6',
-    primaryText: '#ffffff',
-    primarySoft: '#e8edff',
-    accent: '#18a999',
-    danger: '#b42318',
-    tabBar: '#ffffff',
-  },
-  dark: {
-    bg: '#101420',
-    surface: '#171d2d',
-    surface2: '#20283b',
-    text: '#edf1ff',
-    muted: '#a8b0c3',
-    line: '#30394f',
-    primary: '#a9bcff',
-    primaryText: '#101420',
-    primarySoft: '#26365f',
-    accent: '#6ee7d6',
-    danger: '#ff8f87',
-    tabBar: '#171d2d',
-  },
+/**
+ * Libre Sleep — Nocturne design tokens.
+ * One source of truth for colour, type and rhythm.
+ */
+export const C = {
+  ink: '#06080f',
+  ink2: '#0a0e18',
+  panel: '#0d1320',
+  panel2: '#111929',
+  panel3: '#151e30',
+  line: 'rgba(238,233,221,0.075)',
+  line2: 'rgba(238,233,221,0.14)',
+  text: '#f1ede4',
+  muted: '#8b93a7',
+  faint: '#5c6579',
+  champagne: '#e8d5ab',
+  champagneSoft: 'rgba(232,213,171,0.12)',
+  amber: '#f0b178',
+  lilac: '#b3a9ff',
+  mint: '#7fe0c3',
+  rose: '#f0a49e',
+  good: '#8fe0b8',
+  fair: '#e8cf94',
+  poor: '#ef9d97',
+  danger: '#ef9d97',
 } as const;
 
-export type Theme = (typeof palette)[ColorScheme];
+export const F = {
+  serif: 'Fraunces_400Regular',
+  serifLight: 'Fraunces_300Light',
+  serifSemi: 'Fraunces_600SemiBold',
+  serifItalic: 'Fraunces_400Regular_Italic',
+  sans: 'Manrope_400Regular',
+  sansMedium: 'Manrope_500Medium',
+  sansSemi: 'Manrope_600SemiBold',
+  sansBold: 'Manrope_700Bold',
+  sansExtra: 'Manrope_800ExtraBold',
+} as const;
+
+export const R = {
+  xs: 10,
+  sm: 14,
+  md: 18,
+  lg: 24,
+  xl: 30,
+} as const;
+
+export const S = {
+  s1: 4,
+  s2: 8,
+  s3: 12,
+  s4: 16,
+  s5: 20,
+  s6: 24,
+  s7: 32,
+} as const;

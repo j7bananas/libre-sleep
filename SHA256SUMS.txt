@@ -1,1 +1,2 @@
 fdf5796b2b1dac5dc351977db750293d75d2a1fbe5fcb5f4558157f3bd54054c  libre-sleep-v1.0.0-alpha-arm64.apk
+26fe855ecf3a640b86430764a221438f0b846417aa053a5ed48eb591862cf189  libre-sleep-v1.1.0-alpha-arm64.apk

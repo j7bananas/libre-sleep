@@ -4,7 +4,7 @@
 
 Este documento describe la arquitectura objetivo de Libre Sleep: cómo se estructuran las capas, cómo se procesan los datos de sensores, cómo se garantiza la privacidad y cómo el proyecto se mantiene compatible con F-Droid.
 
-> Estado actual: el repositorio contiene el **prototipo de interfaz** (Expo / React Native). El pipeline nativo descrito aquí es el objetivo de diseño y se implementa de forma incremental. Consulta la hoja de ruta del README.
+> Estado actual: la app ya funciona como **alpha offline** (alarmas locales reales, seguimiento de duración, sonidos sintetizados e historial). El pipeline de sensores descrito aquí es el objetivo de diseño y se implementa de forma incremental. Consulta la hoja de ruta del README.
 
 ---
 
@@ -135,9 +135,9 @@ RepoType: git
 Repo: https://github.com/j7bananas/libre-sleep.git
 
 Builds:
-  - versionName: 1.0.0
-    versionCode: 10000
-    commit: v1.0.0
+  - versionName: 1.1.0
+    versionCode: 2
+    commit: v1.1.0-alpha
     subdir: libresleep-expo
     sudo:
       - apt-get update
@@ -151,8 +151,8 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.0
-CurrentVersionCode: 10000
+CurrentVersion: 1.1.0
+CurrentVersionCode: 2
 ```
 
 > La receta debe validarse con `fdroid build app.libresleep` antes de enviar un merge request a `fdroiddata`. F-Droid firma el APK resultante con su propia clave; documenta la diferencia de firma para los usuarios.
